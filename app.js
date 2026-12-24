@@ -109,15 +109,12 @@ async function submitFinal(choice) {
       response.textContent = "ممنون که بهم فرصت دادی. امیدوارم بتونم با رفتارم اعتمادت رو دوباره به دست بیارم. ❤️";
       response.classList.remove("hidden");
     }
-    setStatus("finalStatus", "در حال ثبت انتخابت…");
   }
 
   try {
     await sendTelegramEvent("final_choice", { choice });
-    if (choice === "yes") setStatus("finalStatus", "انتخابت با موفقیت به حسین اطلاع داده شد. 🤍");
   } catch (error) {
     console.error("Final choice notification failed:", error);
-    if (choice === "yes") setStatus("finalStatus", "ثبت انتخاب در تلگرام انجام نشد. لطفاً بعداً دوباره تلاش کن.", true);
   }
 }
 
