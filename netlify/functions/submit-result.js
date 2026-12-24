@@ -65,7 +65,7 @@ exports.handler = async event => {
     return json(403, { error: "برای ارسال اطلاعات، موافقت روشن لازم است." }, origin);
   }
 
-  if (!["visit", "message"].includes(data.type)) {
+  if (data.type !== "message") {
     return json(400, { error: "نوع رویداد معتبر نیست." }, origin);
   }
 
@@ -88,17 +88,12 @@ exports.handler = async event => {
     timeZone: "Asia/Tehran"
   }).format(new Date());
 
-  const lines = data.type === "visit"
-    ? [
-        "🌷 <b>مبینا اومد</b>",
-        "یک بازدیدکننده با انتخاب گزینه‌ی موافقت، اعلان ورود را فعال کرد؛ هویت بازدیدکننده تأیید نشده است."
-      ]
-    : [
-        "💌 <b>پیام جدید مبینا</b>",
-        escapeHtml(data.message)
-      ];
-
-  lines.push("", "🕒 " + escapeHtml(time));
+  const lines = [
+    "💌 <b>پیام جدید مبینا</b>",
+    escapeHtml(data.message),
+    "",
+    "🕒 " + escapeHtml(time)
+  ];
 
   try {
     const response = await fetch("https://api.telegram.org/bot" + token + "/sendMessage", {
