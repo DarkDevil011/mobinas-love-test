@@ -30,9 +30,14 @@
       <div class="hero-art" aria-hidden="true">
         <span class="hero-heart">💗</span><span class="spark s1">✦</span><span class="spark s2">✧</span>
       </div>
+      <h1 id="consentTitle">یه توضیح کوتاه قبل از خوندن نامه</h1>
+      <p class="intro">اگه موافق باشی، وقتی وارد این سایت می‌شی یه پیام «مبینا اومد» برای حسین در تلگرام فرستاده می‌شه. هر پیامی هم که خودت با زدن دکمه‌ی ارسال بفرستی، به تلگرامش می‌رسه.</p>
+      <p class="field-hint">این کاملاً اختیاریه؛ اگه موافق نباشی هم می‌تونی نامه رو بخونی و هیچ اعلان یا پیامی فرستاده نمی‌شه. این اعلان فقط انتخابی رو که در همین صفحه انجام می‌دی ثبت می‌کنه و هویت بازدیدکننده رو تأیید نمی‌کنه.</p>
       <div class="consent-actions">
-        <button id="acceptConsent" class="primary-btn" type="button">خوندن نامه</button>
+        <button id="acceptConsent" class="primary-btn" type="button">موافقم و نامه رو می‌خونم</button>
+        <button id="continueWithoutTracking" class="soft-btn" type="button">فقط نامه رو بخونم، بدون ارسال اعلان</button>
       </div>
+      <p id="consentStatus" class="send-status" role="status" aria-live="polite"></p>
     </section>
 
     <section id="letter" class="panel proposal hidden" aria-labelledby="letterTitle">
@@ -47,7 +52,8 @@
         <p>اگه یه روزی دلت خواست دوباره با هم حرف بزنیم، این دفعه می‌خوام بیشتر گوش بدم. نه این‌که وسط حرفات دنبال جواب بگردم یا از خودم دفاع کنم. می‌خوام واقعاً بفهمم چی تو دلت گذشته. و نمی‌خوام فقط قول بدم؛ می‌خوام تو رفتارم ببینی که حرفام الکی نیست.</p>
         <p>لازم نیست الان جواب بدی یا تصمیمی بگیری. هر چقدر وقت بخوای، حق داری. فقط نمی‌خواستم این حرفا تو دلم بمونه و تو هیچ‌وقت ندونی چقدر متأسفم.</p>
         <p>مواظب خودت باش. ❤️</p>
-        <p class="letter-sign">حسین</p>div>
+        <p class="letter-sign">حسین</p>
+      </div>
       <button id="readLetter" class="primary-btn" type="button">نامه‌ات رو خوندم</button>
     </section>
 
@@ -57,7 +63,7 @@
       <p class="intro">اگه حرفی، دلخوری‌ای یا احساسی داری که دوست داری من بدونم، می‌تونی همین‌جا برام بنویسی و بفرستی.</p>
       <label class="message-label" for="messageInput">پیامت برای حسین</label>
       <textarea id="messageInput" maxlength="1500" rows="5" placeholder="هر چیزی که دوست داری بگی…"></textarea>
-      <p class="field-hint">پیامت فقط وقتی ارسال می‌شه که خودت دکمه‌ی ارسال رو بزنی.</p>
+      <p class="field-hint">فقط وقتی دکمه‌ی ارسال رو بزنی، متن نوشته‌شده به تلگرام حسین فرستاده می‌شه. لطفاً اطلاعات خیلی خصوصی ننویس.</p>
       <div class="proposal-actions">
         <button id="sendMessage" class="primary-btn" type="button">پیامم رو بفرست 💌</button>
         <button id="skipMessage" class="soft-btn" type="button">حرفی برای گفتن ندارم</button>
@@ -82,7 +88,7 @@
       </div>
       <div id="responseBox" class="response-box hidden" role="status" aria-live="polite"></div>
       <p id="finalStatus" class="send-status" role="status" aria-live="polite"></p>
-      <p class="final-privacy">در این نسخه، پاسخ‌ها به حسین ارسال نمی‌شن. ❤️</p>
+      <p class="final-privacy">انتخاب نهایی‌ات به تلگرام فرستاده نمی‌شه. ❤️</p>
     </section>
 
     <section id="goodbye" class="goodbye-screen hidden" aria-label="پایان">
@@ -92,6 +98,6 @@
     <footer>با احترام به انتخاب تو ❤️</footer>
   </main>
 
-  <script src="app.js?v=clean-entry-final-2" defer></script>
+  <script src="app.js?v=telegram-consent-1" defer></script>
 </body>
 </html>
