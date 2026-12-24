@@ -76,6 +76,7 @@ onClick("sendMessage", async () => {
     await sendTelegramEvent("message", { message });
     if (input) input.value = "";
     setStatus("messageStatus", "پیامت با موفقیت به تلگرام حسین فرستاده شد. ممنون که حرف دلت رو نوشتی. 🤍");
+    window.setTimeout(() => show("listen"), 1400);
   } catch (error) {
     setStatus("messageStatus", "پیامت ارسال نشد؛ متن هنوز اینجاست و می‌تونی دوباره تلاش کنی. " + error.message, true);
   } finally {
