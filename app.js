@@ -17,7 +17,6 @@ function setStatus(id, text, isError = false) {
 }
 
 $("acceptConsent").addEventListener("click", () => show("letter"));
-$("declineConsent").addEventListener("click", () => show("letter"));
 
 $("readLetter").addEventListener("click", () => {
   $("readLetter").disabled = true;
