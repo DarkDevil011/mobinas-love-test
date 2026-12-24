@@ -755,3 +755,60 @@ button:disabled { opacity:.62; cursor:not-allowed; transform:none !important; }
   .topline { align-items:flex-start; flex-direction:column; }
   .letter-paper { font-size:13px; }
 }
+
+
+/* Respectful final screen shown after choosing "no". */
+body.goodbye-mode {
+  min-height: 100vh;
+  min-height: 100svh;
+  background: #000 !important;
+  color: #fff;
+}
+
+.goodbye-mode .ambient,
+.goodbye-mode .topline,
+.goodbye-mode footer {
+  display: none !important;
+}
+
+.goodbye-mode .shell {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  padding: 24px;
+}
+
+.goodbye-mode #goodbye {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: calc(100vh - 48px);
+  min-height: calc(100svh - 48px);
+  margin: 0;
+  padding: 32px 24px;
+  color: #fff;
+  background: #000;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  animation: goodbyeFadeIn .7s ease both;
+}
+
+.goodbye-mode #goodbye p {
+  max-width: 680px;
+  margin: 0;
+  color: #fff;
+  font-size: clamp(20px, 5vw, 30px);
+  font-weight: 600;
+  line-height: 2.2;
+  text-align: center;
+}
+
+@keyframes goodbyeFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
