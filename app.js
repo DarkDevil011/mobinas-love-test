@@ -1,7 +1,7 @@
 "use strict";
 
 const $ = id => document.getElementById(id);
-const viewIds = ["consent", "letter", "message", "listen", "final"];
+const viewIds = ["consent", "letter", "message", "listen", "final", "goodbye"];
 let busy = false;
 let finalSubmitted = false;
 
@@ -28,7 +28,7 @@ function setStatus(id, text, isError = false) {
   node.classList.toggle("status-error", isError);
 }
 
-// Delegated click handling keeps the transition working even if button markup changes.
+// Delegated click handling keeps transitions working even if button markup changes.
 document.addEventListener("click", event => {
   const button = event.target.closest("button");
   if (!button) return;
@@ -82,11 +82,16 @@ function submitFinal(choice) {
   if (yes) yes.disabled = true;
   if (no) no.disabled = true;
 
+  if (choice === "no") {
+    document.body.classList.add("goodbye-mode");
+    show("goodbye");
+    busy = false;
+    return;
+  }
+
   const response = $("responseBox");
   if (response) {
-    response.textContent = choice === "yes"
-      ? "ممنون که بهم فرصت دادی. امیدوارم بتونم با رفتارم اعتمادت رو دوباره به دست بیارم. ❤️"
-      : "ممنون که صادقانه گفتی. به تصمیمت احترام می‌ذارم و برات آرامش و اتفاق‌های خوب آرزو می‌کنم. 🤍";
+    response.textContent = "ممنون که بهم فرصت دادی. امیدوارم بتونم با رفتارم اعتمادت رو دوباره به دست بیارم. ❤️";
     response.classList.remove("hidden");
   }
 
