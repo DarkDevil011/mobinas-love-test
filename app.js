@@ -2,13 +2,10 @@
 
 const $ = id => document.getElementById(id);
 const viewIds = ["consent", "letter", "message", "listen", "final", "goodbye"];
-let busy = false;
 let finalSubmitted = false;
 
 function show(id) {
-  const target = $(id);
-  if (!target || !viewIds.includes(id)) return false;
-
+  if (!viewIds.includes(id) || !$(id)) return;
   viewIds.forEach(view => {
     const section = $(view);
     if (!section) return;
@@ -16,66 +13,50 @@ function show(id) {
     section.classList.toggle("hidden", !active);
     section.setAttribute("aria-hidden", String(!active));
   });
-
-  window.scrollTo({ top: 0, behavior: "smooth" });
-  return true;
+  window.scrollTo({ top: 0, behavior: "auto" });
 }
 
-function setStatus(id, text, isError = false) {
+function setStatus(id, message, isError = false) {
   const node = $(id);
   if (!node) return;
-  node.textContent = text;
+  node.textContent = message;
   node.classList.toggle("status-error", isError);
 }
 
-// Delegated click handling keeps transitions working even if button markup changes.
-document.addEventListener("click", event => {
-  const button = event.target.closest("button");
-  if (!button) return;
-
-  switch (button.id) {
-    case "acceptConsent":
-      show("letter");
-      break;
-
-    case "readLetter":
-      event.preventDefault();
-      show("message");
-      break;
-
-    case "sendMessage": {
-      const input = $("messageInput");
-      const message = input ? input.value.trim() : "";
-      if (!message) {
-        setStatus("messageStatus", "اول پیامت رو بنویس؛ یا اگر نمی‌خوای، گزینه‌ی پایین رو بزن.", true);
-        return;
-      }
-      setStatus("messageStatus", "این نسخه فقط روی GitHub Pages میزبانی می‌شه و امکان ارسال پیام به حسین رو نداره. لطفاً اطلاعات خصوصی وارد نکن.", true);
-      break;
-    }
-
-    case "skipMessage":
-      if (!busy) show("listen");
-      break;
-
-    case "continueToChoice":
-      show("final");
-      break;
-
-    case "yesBtn":
-      submitFinal("yes");
-      break;
-
-    case "noBtn":
-      submitFinal("no");
-      break;
+// Bind directly to each control after the deferred script has loaded.
+function onClick(id, handler) {
+  const button = $(id);
+  if (!button) {
+    console.error("Missing button:", id);
+    return;
   }
+  button.addEventListener("click", event => {
+    event.preventDefault();
+    handler(event);
+  });
+}
+
+onClick("acceptConsent", () => show("letter"));
+onClick("readLetter", () => show("message"));
+
+onClick("sendMessage", () => {
+  const input = $("messageInput");
+  const message = input ? input.value.trim() : "";
+  if (!message) {
+    setStatus("messageStatus", "اول پیامت رو بنویس؛ یا اگر نمی‌خوای، گزینه‌ی پایین رو بزن.", true);
+    return;
+  }
+  setStatus("messageStatus", "این نسخه امکان ارسال پیام به حسین رو نداره؛ متن فقط روی همین صفحه می‌مونه و با خروج پاک می‌شه. لطفاً اطلاعات خصوصی وارد نکن.", true);
 });
 
+onClick("skipMessage", () => show("listen"));
+onClick("continueToChoice", () => show("final"));
+onClick("yesBtn", () => submitFinal("yes"));
+onClick("noBtn", () => submitFinal("no"));
+
 function submitFinal(choice) {
-  if (busy || finalSubmitted) return;
+  if (finalSubmitted) return;
   finalSubmitted = true;
-  busy = true;
 
   const yes = $("yesBtn");
   const no = $("noBtn");
@@ -84,8 +65,9 @@ function submitFinal(choice) {
 
   if (choice === "no") {
     document.body.classList.add("goodbye-mode");
+    const theme = document.querySelector('meta[name="theme-color"]');
+    if (theme) theme.setAttribute("content", "#000000");
     show("goodbye");
-    busy = false;
     return;
   }
 
@@ -94,7 +76,5 @@ function submitFinal(choice) {
     response.textContent = "ممنون که بهم فرصت دادی. امیدوارم بتونم با رفتارم اعتمادت رو دوباره به دست بیارم. ❤️";
     response.classList.remove("hidden");
   }
-
   setStatus("finalStatus", "این انتخاب در نسخه‌ی GitHub Pages برای حسین ارسال نمی‌شه.");
-  busy = false;
 }
