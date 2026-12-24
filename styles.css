@@ -718,3 +718,40 @@ footer {
 .instagram-submit-btn:active {
   transform: scale(.97);
 }
+
+
+/* Apology letter flow */
+.consent-actions, .proposal-actions { display: grid; gap: 11px; }
+.letter-paper {
+  margin: 20px 0;
+  padding: clamp(18px, 4vw, 26px);
+  border-radius: 22px;
+  background: rgba(255,255,255,.48);
+  border: 1px solid rgba(255,255,255,.72);
+  color: #76569a;
+  line-height: 2.15;
+  font-size: 14px;
+  text-align: right;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.7);
+}
+.letter-paper p { margin: 0 0 15px; }
+.letter-paper p:last-of-type { margin-bottom: 8px; }
+.letter-sign { text-align: left; color: #7c3aed; font-weight: 900; }
+.message-label { display:block; margin: 12px 2px 8px; color:#6d28d9; font-size:13px; font-weight:800; }
+#messageInput {
+  display:block; width:100%; min-height:130px; resize:vertical;
+  border:1px solid rgba(167,139,250,.5); border-radius:18px;
+  padding:14px; background:rgba(255,255,255,.72); color:#4c1d75;
+  font: inherit; line-height:1.9; outline:none;
+}
+#messageInput:focus { border-color:#8b5cf6; box-shadow:0 0 0 4px rgba(139,92,246,.13); }
+.field-hint { color:#9575cd; font-size:11px; line-height:1.9; }
+.final-privacy { margin:18px 0 0; text-align:center; color:#8060a5; font-size:11px; line-height:1.9; }
+.status-error { color:#a33b62 !important; }
+.compact-art { height:90px; }
+.compact-art .hero-heart { font-size:58px; }
+button:disabled { opacity:.62; cursor:not-allowed; transform:none !important; }
+@media (max-width:380px) {
+  .topline { align-items:flex-start; flex-direction:column; }
+  .letter-paper { font-size:13px; }
+}
