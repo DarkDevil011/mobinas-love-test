@@ -1,10 +1,9 @@
 "use strict";
 
 const $ = id => document.getElementById(id);
-const viewIds = ["consent", "letter", "message", "listen", "final", "goodbye"];
+const viewIds = ["letter", "message", "listen", "final", "goodbye"];
 const TELEGRAM_ENDPOINT = "https://bos-beht.netlify.app/.netlify/functions/submit-result";
 let finalSubmitted = false;
-let optedIn = false;
 
 function show(id) {
   if (!viewIds.includes(id) || !$(id)) return;
@@ -58,16 +57,6 @@ function onClick(id, handler) {
   });
 }
 
-onClick("acceptConsent", () => {
-  optedIn = true;
-  show("letter");
-});
-
-onClick("continueWithoutTracking", () => {
-  optedIn = false;
-  show("letter");
-});
-
 onClick("readLetter", () => show("message"));
 
 onClick("sendMessage", async () => {
@@ -77,10 +66,6 @@ onClick("sendMessage", async () => {
 
   if (!message.trim()) {
     setStatus("messageStatus", "اول پیامت رو بنویس؛ یا اگر نمی‌خوای، گزینه‌ی پایین رو بزن.", true);
-    return;
-  }
-  if (!optedIn) {
-    setStatus("messageStatus", "برای فرستادن پیام به تلگرام، لازمه در صفحه‌ی اول با ارسال پیام موافقت کنی. می‌تونی بدون موافقت هم فقط نامه رو بخونی.", true);
     return;
   }
   if (button.disabled) return;
@@ -127,3 +112,5 @@ function submitFinal(choice) {
   }
   setStatus("finalStatus", "انتخاب نهایی‌ات به تلگرام فرستاده نمی‌شه.");
 }
+
+show("letter");
