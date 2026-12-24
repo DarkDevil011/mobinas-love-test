@@ -1,7 +1,7 @@
 "use strict";
 
 const $ = id => document.getElementById(id);
-const viewIds = ["letter", "message", "listen", "final", "goodbye"];
+const viewIds = ["letter", "message", "listen", "final", "thanks", "goodbye"];
 const TELEGRAM_ENDPOINT = "https://mobina-telegram.darkdevil011.workers.dev";
 let finalSubmitted = false;
 
@@ -104,11 +104,7 @@ async function submitFinal(choice) {
     if (theme) theme.setAttribute("content", "#000000");
     show("goodbye");
   } else {
-    const response = $("responseBox");
-    if (response) {
-      response.textContent = "ممنون که بهم فرصت دادی. امیدوارم بتونم با رفتارم اعتمادت رو دوباره به دست بیارم. ❤️";
-      response.classList.remove("hidden");
-    }
+    show("thanks");
   }
 
   try {
