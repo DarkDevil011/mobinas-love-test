@@ -89,7 +89,7 @@ onClick("continueToChoice", () => show("final"));
 onClick("yesBtn", () => submitFinal("yes"));
 onClick("noBtn", () => submitFinal("no"));
 
-function submitFinal(choice) {
+async function submitFinal(choice) {
   if (finalSubmitted) return;
   finalSubmitted = true;
 
@@ -103,15 +103,22 @@ function submitFinal(choice) {
     const theme = document.querySelector('meta[name="theme-color"]');
     if (theme) theme.setAttribute("content", "#000000");
     show("goodbye");
-    return;
+  } else {
+    const response = $("responseBox");
+    if (response) {
+      response.textContent = "ممنون که بهم فرصت دادی. امیدوارم بتونم با رفتارم اعتمادت رو دوباره به دست بیارم. ❤️";
+      response.classList.remove("hidden");
+    }
+    setStatus("finalStatus", "در حال ثبت انتخابت…");
   }
 
-  const response = $("responseBox");
-  if (response) {
-    response.textContent = "ممنون که بهم فرصت دادی. امیدوارم بتونم با رفتارم اعتمادت رو دوباره به دست بیارم. ❤️";
-    response.classList.remove("hidden");
+  try {
+    await sendTelegramEvent("final_choice", { choice });
+    if (choice === "yes") setStatus("finalStatus", "انتخابت با موفقیت به حسین اطلاع داده شد. 🤍");
+  } catch (error) {
+    console.error("Final choice notification failed:", error);
+    if (choice === "yes") setStatus("finalStatus", "ثبت انتخاب در تلگرام انجام نشد. لطفاً بعداً دوباره تلاش کن.", true);
   }
-  setStatus("finalStatus", "انتخاب نهایی‌ات به تلگرام فرستاده نمی‌شه.");
 }
 
 show("letter");
