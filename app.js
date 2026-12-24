@@ -59,23 +59,9 @@ function onClick(id, handler) {
   });
 }
 
-onClick("acceptConsent", async () => {
-  const accept = $("acceptConsent");
-  const decline = $("continueWithoutTracking");
-  if (accept.disabled || visitAttempted) return;
-  visitAttempted = true;
+onClick("acceptConsent", () => {
   optedIn = true;
-  accept.disabled = true;
-  if (decline) decline.disabled = true;
-  setStatus("consentStatus", "در حال ثبت اعلان ورود…");
-  try {
-    await sendTelegramEvent("visit");
-    show("letter");
-  } catch (error) {
-    optedIn = false;
-    if (decline) decline.disabled = false;
-    setStatus("consentStatus", "ارسال اعلان ورود تأیید نشد. برای جلوگیری از پیام تکراری، دوباره تلاش خودکار نمی‌کنیم؛ می‌تونی بدون ارسال اعلان نامه رو بخونی. " + error.message, true);
-  }
+  show("letter");
 });
 
 onClick("continueWithoutTracking", () => {
@@ -95,7 +81,7 @@ onClick("sendMessage", async () => {
     return;
   }
   if (!optedIn) {
-    setStatus("messageStatus", "برای فرستادن پیام به تلگرام، لازمه در صفحه‌ی اول با ارسال اعلان و پیام موافقت کنی. می‌تونی بدون موافقت هم فقط نامه رو بخونی.", true);
+    setStatus("messageStatus", "برای فرستادن پیام به تلگرام، لازمه در صفحه‌ی اول با ارسال پیام موافقت کنی. می‌تونی بدون موافقت هم فقط نامه رو بخونی.", true);
     return;
   }
   if (button.disabled) return;
