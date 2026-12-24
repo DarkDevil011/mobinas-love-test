@@ -2,7 +2,10 @@
 
 const $ = id => document.getElementById(id);
 const viewIds = ["consent", "letter", "message", "listen", "final", "goodbye"];
+const TELEGRAM_ENDPOINT = "https://bos-beht.netlify.app/.netlify/functions/submit-result";
 let finalSubmitted = false;
+let optedIn = false;
+let visitNoticeWarning = "";
 
 function show(id) {
   if (!viewIds.includes(id) || !$(id)) return;
@@ -23,7 +26,27 @@ function setStatus(id, message, isError = false) {
   node.classList.toggle("status-error", isError);
 }
 
-// Bind directly to each control after the deferred script has loaded.
+async function sendTelegramEvent(type, extra = {}) {
+  const response = await fetch(TELEGRAM_ENDPOINT, {
+    method: "POST",
+    mode: "cors",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ consent: true, type, ...extra })
+  });
+
+  let result;
+  try {
+    result = await response.json();
+  } catch {
+    throw new Error("پاسخ سرور قابل خواندن نبود.");
+  }
+
+  if (!response.ok || !result || result.ok !== true) {
+    throw new Error(result && result.error ? result.error : "ارسال به تلگرام ناموفق بود.");
+  }
+  return result;
+}
+
 function onClick(id, handler) {
   const button = $(id);
   if (!button) {
@@ -36,17 +59,61 @@ function onClick(id, handler) {
   });
 }
 
-onClick("acceptConsent", () => show("letter"));
-onClick("readLetter", () => show("message"));
+onClick("acceptConsent", async () => {
+  const accept = $("acceptConsent");
+  const decline = $("continueWithoutTracking");
+  if (accept.disabled) return;
+  optedIn = true;
+  accept.disabled = true;
+  if (decline) decline.disabled = true;
+  setStatus("consentStatus", "در حال ثبت اعلان ورود…");
+  try {
+    await sendTelegramEvent("visit");
+    show("letter");
+  } catch (error) {
+    optedIn = false;
+    if (decline) decline.disabled = false;
+    accept.disabled = false;
+    setStatus("consentStatus", "اعلان ورود ارسال نشد. می‌تونی دوباره تلاش کنی یا بدون ارسال اعلان نامه رو بخونی. " + error.message, true);
+  }
+});
 
-onClick("sendMessage", () => {
+onClick("continueWithoutTracking", () => {
+  optedIn = false;
+  show("letter");
+});
+
+onClick("readLetter", () => {
+  if (visitNoticeWarning) setStatus("messageStatus", visitNoticeWarning, true);
+  show("message");
+});
+
+onClick("sendMessage", async () => {
   const input = $("messageInput");
+  const button = $("sendMessage");
   const message = input ? input.value.trim() : "";
+
   if (!message) {
     setStatus("messageStatus", "اول پیامت رو بنویس؛ یا اگر نمی‌خوای، گزینه‌ی پایین رو بزن.", true);
     return;
   }
-  setStatus("messageStatus", "این نسخه امکان ارسال پیام به حسین رو نداره؛ متن فقط روی همین صفحه می‌مونه و با خروج پاک می‌شه. لطفاً اطلاعات خصوصی وارد نکن.", true);
+  if (!optedIn) {
+    setStatus("messageStatus", "برای فرستادن پیام به تلگرام، لازمه در صفحه‌ی اول با ارسال اعلان و پیام موافقت کنی. می‌تونی بدون موافقت هم فقط نامه رو بخونی.", true);
+    return;
+  }
+  if (button.disabled) return;
+
+  button.disabled = true;
+  setStatus("messageStatus", "در حال فرستادن پیامت به تلگرام…");
+  try {
+    await sendTelegramEvent("message", { message });
+    if (input) input.value = "";
+    setStatus("messageStatus", "پیامت با موفقیت به تلگرام حسین فرستاده شد. ممنون که حرف دلت رو نوشتی. 🤍");
+  } catch (error) {
+    setStatus("messageStatus", "پیامت ارسال نشد؛ متن هنوز اینجاست و می‌تونی دوباره تلاش کنی. " + error.message, true);
+  } finally {
+    button.disabled = false;
+  }
 });
 
 onClick("skipMessage", () => show("listen"));
@@ -76,5 +143,5 @@ function submitFinal(choice) {
     response.textContent = "ممنون که بهم فرصت دادی. امیدوارم بتونم با رفتارم اعتمادت رو دوباره به دست بیارم. ❤️";
     response.classList.remove("hidden");
   }
-  setStatus("finalStatus", "این انتخاب در نسخه‌ی GitHub Pages برای حسین ارسال نمی‌شه.");
+  setStatus("finalStatus", "انتخاب نهایی‌ات به تلگرام فرستاده نمی‌شه.");
 }
