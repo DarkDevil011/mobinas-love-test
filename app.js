@@ -5,7 +5,7 @@ const viewIds = ["consent", "letter", "message", "listen", "final", "goodbye"];
 const TELEGRAM_ENDPOINT = "https://bos-beht.netlify.app/.netlify/functions/submit-result";
 let finalSubmitted = false;
 let optedIn = false;
-let visitNoticeWarning = "";
+let visitAttempted = false;
 
 function show(id) {
   if (!viewIds.includes(id) || !$(id)) return;
@@ -62,7 +62,8 @@ function onClick(id, handler) {
 onClick("acceptConsent", async () => {
   const accept = $("acceptConsent");
   const decline = $("continueWithoutTracking");
-  if (accept.disabled) return;
+  if (accept.disabled || visitAttempted) return;
+  visitAttempted = true;
   optedIn = true;
   accept.disabled = true;
   if (decline) decline.disabled = true;
@@ -73,8 +74,7 @@ onClick("acceptConsent", async () => {
   } catch (error) {
     optedIn = false;
     if (decline) decline.disabled = false;
-    accept.disabled = false;
-    setStatus("consentStatus", "اعلان ورود ارسال نشد. می‌تونی دوباره تلاش کنی یا بدون ارسال اعلان نامه رو بخونی. " + error.message, true);
+    setStatus("consentStatus", "ارسال اعلان ورود تأیید نشد. برای جلوگیری از پیام تکراری، دوباره تلاش خودکار نمی‌کنیم؛ می‌تونی بدون ارسال اعلان نامه رو بخونی. " + error.message, true);
   }
 });
 
@@ -83,17 +83,14 @@ onClick("continueWithoutTracking", () => {
   show("letter");
 });
 
-onClick("readLetter", () => {
-  if (visitNoticeWarning) setStatus("messageStatus", visitNoticeWarning, true);
-  show("message");
-});
+onClick("readLetter", () => show("message"));
 
 onClick("sendMessage", async () => {
   const input = $("messageInput");
   const button = $("sendMessage");
-  const message = input ? input.value.trim() : "";
+  const message = input ? input.value : "";
 
-  if (!message) {
+  if (!message.trim()) {
     setStatus("messageStatus", "اول پیامت رو بنویس؛ یا اگر نمی‌خوای، گزینه‌ی پایین رو بزن.", true);
     return;
   }
