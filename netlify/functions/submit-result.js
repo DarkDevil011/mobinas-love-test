@@ -95,7 +95,7 @@ exports.handler = async event => {
       ]
     : [
         "💌 <b>پیام جدید مبینا</b>",
-        escapeHtml(data.message.trim())
+        escapeHtml(data.message)
       ];
 
   lines.push("", "🕒 " + escapeHtml(time));
