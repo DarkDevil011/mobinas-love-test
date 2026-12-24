@@ -5,7 +5,6 @@ const viewIds = ["consent", "letter", "message", "listen", "final", "goodbye"];
 const TELEGRAM_ENDPOINT = "https://bos-beht.netlify.app/.netlify/functions/submit-result";
 let finalSubmitted = false;
 let optedIn = false;
-let visitAttempted = false;
 
 function show(id) {
   if (!viewIds.includes(id) || !$(id)) return;
