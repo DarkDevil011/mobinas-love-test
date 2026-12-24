@@ -2,7 +2,7 @@
 
 const $ = id => document.getElementById(id);
 const viewIds = ["letter", "message", "listen", "final", "goodbye"];
-const TELEGRAM_ENDPOINT = "https://bos-beht.netlify.app/.netlify/functions/submit-result";
+const TELEGRAM_ENDPOINT = "https://mobina-telegram.darkdevil011.workers.dev";
 let finalSubmitted = false;
 
 function show(id) {
